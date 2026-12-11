@@ -520,9 +520,9 @@ export const ControlBar: React.FC<ControlBarProps> = ({
             }
             className="w-full rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700/90 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-orange-400 focus:outline-none cursor-pointer"
           >
+            <option value="binpack">紧凑装箱 (Bin-Pack - 抗碎片，默认)</option>
             <option value="random">随机放置 (Random - 易碎)</option>
             <option value="spread">分散均衡 (Spread - 最易碎)</option>
-            <option value="binpack">紧凑装箱 (Bin-Pack - 抗碎片)</option>
           </select>
         </div>
 
@@ -537,9 +537,9 @@ export const ControlBar: React.FC<ControlBarProps> = ({
             onChange={(e) => onChangeConfig({ queuePolicy: e.target.value as QueuePolicy })}
             className="w-full rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700/90 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-purple-400 focus:outline-none cursor-pointer"
           >
-            <option value="backfill">FIFO + 宽松回填 (易致大任务饥饿)</option>
-            <option value="fifo">严格 FIFO (队头阻塞显著)</option>
+            <option value="backfill">FIFO + 宽松回填 (默认，易致大任务饥饿)</option>
             <option value="reservation">EASY 排空预留 (防大任务饥饿)</option>
+            <option value="fifo">严格 FIFO (队头阻塞显著)</option>
           </select>
         </div>
 

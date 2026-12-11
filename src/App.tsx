@@ -44,8 +44,8 @@ const DEFAULT_CONFIG: SimConfig = {
   },
   ratioMode: 'jobCount',
   targetLoad: 1.0, // 真实繁忙生产集群负载（100% 满载，大小卡自然同队列排队）
-  placementPolicy: 'random',
-  queuePolicy: 'reservation', // Slurm 默认 EASY 排空预留：大小卡一起排队且防止大任务无限饥饿
+  placementPolicy: 'binpack', // 默认紧凑装箱（Bin-Pack）
+  queuePolicy: 'backfill', // 默认 FIFO + 宽松回填
   fragSizeProfile: 'balanced',
   partition: {
     enabled: false, // 默认不做队列拆分
